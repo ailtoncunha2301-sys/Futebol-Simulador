@@ -1,0 +1,1639 @@
+<!DOCTYPE html>  <html lang="pt-BR">  
+<head>  
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">  
+<title>Brasileirão | Simulador de Futebol</title>  
+<style>  
+.roster-head{  
+  display:flex;  
+  align-items:center;  
+  justify-content:space-between;  
+  gap:10px;  
+  flex-wrap:wrap;  
+  margin-top:20px;  
+}  
+.roster-head h4{margin:0}  
+:root{--bg:#07110e;--panel:#101e19;--panel2:#142720;--line:#254137;--green:#16c784;--lime:#b8f36b;--muted:#91a99e;--white:#f3faf6;--red:#ff626d;--gold:#f5c85b}  
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#173d2d 0,transparent 34%),var(--bg);color:var(--white);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:10px 15px;background:var(--green);color:#042116;font-weight:800}button.secondary{background:#20372d;color:var(--white);border:1px solid var(--line)}button.danger{background:#51262b;color:#ffdfe1}button:disabled{opacity:.45;cursor:not-allowed}.wrap{max-width:1200px;margin:auto;padding:20px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 0 22px;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:12px}.brandmark{width:46px;height:46px;border-radius:14px;background:linear-gradient(145deg,var(--lime),var(--green));color:#052117;display:grid;place-items:center;font-size:25px;font-weight:1000}.brand h1{font-size:22px;letter-spacing:.04em;margin:0}.brand small{color:var(--muted)}.nav{display:flex;gap:8px;flex-wrap:wrap}.nav button{background:transparent;color:#b8cfc3;border:1px solid transparent}.nav button.active,.nav button:hover{background:#183328;border-color:var(--line);color:white}.hero{padding:25px 0 18px;display:flex;justify-content:space-between;align-items:end;gap:15px}.eyebrow{color:var(--lime);font-size:11px;letter-spacing:.18em;font-weight:900}.hero h2{font-size:clamp(26px,4vw,40px);line-height:1.1;margin:6px 0}.muted{color:var(--muted)}.pill{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:5px 10px;background:#18372a;color:#9ef0c4;font-size:12px;font-weight:800}.live-dot{width:7px;height:7px;border-radius:50%;background:#ff4e5b;box-shadow:0 0 0 4px #ff4e5b22}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:15px}.card{background:linear-gradient(160deg,#14251e,#0e1a15);border:1px solid var(--line);border-radius:17px;padding:17px;min-width:0}.span8{grid-column:span 8}.span7{grid-column:span 7}.span6{grid-column:span 6}.span5{grid-column:span 5}.span4{grid-column:span 4}.span12{grid-column:span 12}.card h3{margin:0 0 13px;font-size:17px}.match{display:flex;align-items:center;justify-content:space-between;gap:10px}.club{display:flex;align-items:center;gap:9px;min-width:0;flex:1}.club:last-child{justify-content:flex-end;text-align:right}.crest{width:38px;height:38px;object-fit:contain;border-radius:10px;background:#20372d;padding:4px;flex:none}.clubname{font-weight:800;overflow-wrap:anywhere}.score{text-align:center;min-width:82px;font-size:27px;font-weight:950;letter-spacing:.05em}.score small{display:block;font-size:10px;color:var(--muted);letter-spacing:.12em}.matchrow{padding:13px 0;border-bottom:1px solid #21382e}.matchrow:last-child{border:0}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.statgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.stat{background:#0a1711;border:1px solid #20372d;border-radius:12px;padding:12px}.stat b{display:block;font-size:23px}.stat small{color:var(--muted)}.section{display:none}.section.active{display:block}.field{display:grid;gap:5px;margin:10px 0}.field label{font-size:12px;color:#a9c0b4;font-weight:800}.field input,.field select,.field textarea{width:100%;background:#091610;border:1px solid #315144;color:white;border-radius:9px;padding:10px;min-width:0}.field textarea{min-height:70px}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.table{width:100%;border-collapse:collapse}.table th,.table td{text-align:left;padding:10px 8px;border-bottom:1px solid #244035}.table th{font-size:11px;color:var(--muted);text-transform:uppercase}.badge{background:#213c30;color:#b7f4d1;border-radius:7px;padding:3px 7px;font-size:11px}.event{padding:9px 0;border-bottom:1px solid #20372d;display:flex;gap:10px}.minute{color:var(--lime);font-weight:900;min-width:35px}.event p{margin:0}.bar{height:8px;background:#263b31;border-radius:20px;overflow:hidden}.bar i{height:100%;display:block;background:var(--green);border-radius:20px}.pitch{background:linear-gradient(90deg,#16472f,#1a5838);border:2px solid #4a8b62;border-radius:14px;padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:8px;min-height:180px;position:relative}.pitch:before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1px solid #8cc69a88}.playerchip{background:#092b1cdd;border:1px solid #72bd86;border-radius:8px;padding:5px;text-align:center;font-size:11px;z-index:1}.playerchip b{display:block}.empty{padding:30px;text-align:center;color:var(--muted)}.hidden{display:none!important}.adminbar{display:flex;gap:8px;align-items:center}.modal{position:fixed;inset:0;background:#000b;display:grid;place-items:center;padding:18px;z-index:10}.modalbox{background:#102019;border:1px solid #3b5b4b;border-radius:18px;padding:22px;width:min(430px,100%)}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#d7ffe9;color:#07331f;padding:11px 17px;border-radius:10px;font-weight:800;z-index:20;box-shadow:0 8px 30px #0008}.foot{padding:30px 0;color:#718c7e;text-align:center;font-size:12px}  
+@media(max-width:760px){.wrap{padding:13px}.top{align-items:flex-start;flex-direction:column}.hero{align-items:flex-start;flex-direction:column}.span8,.span7,.span6,.span5,.span4{grid-column:span 12}.statgrid{grid-template-columns:repeat(2,1fr)}.formgrid{grid-template-columns:1fr}.nav{width:100%}.nav button{padding:8px}.table{font-size:12px}.table th,.table td{padding:8px 4px}}  
+</style>  
+</head>  
+<body>  
+<div class="wrap">  
+<header class="top">  
+ <div class="brand"><div class="brandmark">B</div><div><h1>BRASILEIRÃO</h1><small>Central de simulação de futebol</small></div></div>  
+ <div class="adminbar"><span id="adminStatus" class="muted">Visitante</span><button class="secondary" id="adminBtn">⚙ Admin</button></div>  
+</header>  
+<nav class="nav">  
+ <button class="active" data-tab="inicio">Início</button>  
+ <button data-tab="jogos">Jogos</button>  
+ <button data-tab="clubes">Clubes</button>  
+ <button data-tab="classificacao">Classificação</button>  
+ <button data-tab="artilharia">Artilharia</button>  
+</nav>  
+<section class="hero"><div><div class="eyebrow">FUTEBOL • SIMULAÇÃO • EM TEMPO REAL</div><h2>O campeonato acontece aqui.</h2><div class="muted">Acompanhe cada lance, cada gol e cada decisão.</div></div><span class="pill"><i class="live-dot"></i> CENTRAL DE JOGOS</span></section>  <section id="inicio" class="section active">  
+ <div class="grid">  
+  <div class="card span8"><h3>🔴 Partidas em destaque</h3><div id="featured"></div></div>  
+  <div class="card span4"><h3>📊 Resumo da rodada</h3><div class="statgrid"><div class="stat"><b id="sGames">0</b><small>Jogos</small></div><div class="stat"><b id="sGoals">0</b><small>Gols</small></div><div class="stat"><b id="sClubs">0</b><small>Clubes</small></div><div class="stat"><b id="sLive">0</b><small>Ao vivo</small></div></div><p class="muted">As partidas são simuladas por um motor de eventos baseado nos atributos e nas táticas cadastradas.</p></div>  
+  <div class="card span12"><h3>🗓️ Próximos confrontos</h3><div id="upcoming"></div></div>  
+ </div>  
+</section>  
+<section id="jogos" class="section">  
+ <div class="grid"><div class="card span12"><h3>Partidas e transmissões</h3><div id="allMatches"></div></div></div>  
+</section>  
+<section id="clubes" class="section"><div class="grid"><div class="card span12"><h3>Clubes participantes</h3><div id="clubList"></div></div></div></section>  
+<section id="classificacao" class="section"><div class="grid"><div class="card span12"><h3>Classificação</h3><div id="standings"></div></div></div></section>  
+<section id="artilharia" class="section">  
+ <div class="grid">  
+  <div class="card span12">  
+   <h3>⚽ Artilharia</h3>  
+   <p class="muted">Os jogadores com mais gols no campeonato.</p>  
+   <div id="topScorers"></div>  
+  </div>    <div class="card span12">  
+   <h3>🎯 Assistências</h3>  
+   <p class="muted">Os jogadores que mais deram passes para gol.</p>  
+   <div id="topAssists"></div>  
+  </div>  
+ </div>  
+</section>  <section id="admin" class="section">  
+ <div class="hero"><div><div class="eyebrow">PAINEL RESTRITO</div><h2>Administração</h2><div class="muted">Gerencie clubes, jogadores e partidas.</div></div><button class="secondary" id="logout">Sair</button></div>  
+ <div class="grid">  
+  <div class="card span6"><h3>➕ Cadastrar clube</h3><div class="field"><label>Nome do clube</label><input id="clubName" placeholder="Ex.: "></div><div class="field"><label>Sigla</label><input id="clubShort" maxlength="4" placeholder="EFC"></div><div class="field"><label>Escudo / logo</label><input id="clubLogo" type="file" accept="image/*"></div><button id="addClub">Salvar clube</button></div>  
+  <div class="card span6"><h3>➕ Cadastrar jogador</h3><div class="field"><label>Clube no seu campeonato</label><select id="playerClub"></select></div><div class="field"><label>Reconhecer atleta automaticamente</label><div class="formgrid"><input id="playerLookup" list="athleteSuggestions" placeholder="Digite: Neymar, Vini Jr., Messi..."><datalist id="athleteSuggestions"></datalist><button class="secondary" id="recognizePlayer" type="button">🔎 Reconhecer</button></div><small class="muted">O catálogo local reconhece atletas conhecidos e sugere atributos para preencher.</small></div><div class="formgrid"><div class="field"><label>Nome</label><input id="playerName" placeholder="Nome do jogador"></div><div class="field"><label>Posição</label><select id="playerPos"><option>Goleiro</option><option>Defensor</option><option>Meio-campista</option><option>Atacante</option></select></div><div class="field"><label>País</label><input id="playerCountry" placeholder="País"></div><div class="field"><label>Clube real (referência)</label><input id="playerRealClub" placeholder="Clube atual / último conhecido"></div></div><div class="formgrid"><div class="field"><label>Ataque (0–100)</label><input id="playerAtk" type="number" min="0" max="100" value="65"></div><div class="field"><label>Defesa (0–100)</label><input id="playerDef" type="number" min="0" max="100" value="65"></div><div class="field"><label>Técnica (0–100)</label><input id="playerTec" type="number" min="0" max="100" value="70"></div><div class="field"><label>Físico (0–100)</label><input id="playerFit" type="number" min="0" max="100" value="70"></div><div class="field"><label>Velocidade (0–100)</label><input id="playerSpeed" type="number" min="0" max="100" value="70"></div><div class="field"><label>Nota geral</label><input id="playerOverall" type="number" min="0" max="100" value="70" readonly></div></div><div id="recognitionInfo" class="muted" style="font-size:12px;margin:5px 0 12px">Os atributos podem ser ajustados manualmente antes de salvar.</div><button id="addPlayer">Salvar jogador</button></div>  
+  <div class="card span6"><h3>⚽ Criar partida</h3><div class="field"><label>Mandante</label><select id="homeTeam"></select></div><div class="field"><label>Visitante</label><select id="awayTeam"></select></div><div class="formgrid"><div class="field"><label>Competição</label><input id="competition" value="Brasileirão"></div><div class="field"><label>Estádio</label><input id="stadium" placeholder="Nome do estádio"></div></div><button id="addMatch">Agendar partida</button></div>  
+  <div class="card span6"><h3>🎮 Controle de simulação</h3><p class="muted">Cada minuto simulado dura 3 segundos reais. A partida terá acréscimos nos dois tempos.</p><div class="field"><label>Partida</label><select id="matchControl"></select></div><div class="actions"><button id="startMatch">▶ Iniciar / retomar</button><button class="secondary" id="pauseMatch">Ⅱ Pausar</button><button class="danger" id="resetMatch">↺ Reiniciar</button></div></div>  <div class="card span12">  
+  <h3>🗓️ Gerenciar rodadas</h3>    <div class="formgrid">  
+    <div class="field">  
+      <label>Nome da rodada</label>  
+      <input id="roundName" placeholder="Ex.: 1ª Rodada">  
+    </div>  
+    <div class="field">  
+      <label>Data e horário de início</label>  
+      <input id="roundDate" type="datetime-local">  
+    </div>  
+  </div>  <button id="createRound">Criar rodada</button>
+
+  <hr style="border-color:#254137;margin:20px 0">    <h3>Partidas da rodada</h3>  
+  <div class="field">  
+    <label>Rodada da partida</label>  
+    <select id="matchRound">  
+      <option value="">Sem rodada</option>  
+    </select>  
+  </div>    <h3>Rodadas cadastradas</h3>  
+  <div id="roundList"></div>  
+</div>    <div class="card span12"><h3>📋 Elencos cadastrados</h3><div id="rosters"></div></div>  
+ </div>  
+</section>  
+<div class="foot">BRASILEIRÃO • Simulador demonstrativo • Dados salvos neste navegador</div>  
+</div>  
+<div id="modal" class="modal hidden"><div class="modalbox"><h2>🔐 Acesso administrativo</h2><p class="muted">Entre com suas credenciais para gerenciar o campeonato.</p><div class="field"><label>Usuário</label><input id="loginUser" autocomplete="username"></div><div class="field"><label>Senha</label><input id="loginPass" type="password" autocomplete="current-password"></div><div class="actions"><button id="login">Entrar</button><button class="secondary" id="closeModal">Cancelar</button></div><p class="muted" style="font-size:11px">Protótipo local: autenticação demonstrativa, não adequada para proteger dados em produção.</p></div></div>  
+<div id="toast" class="toast hidden"></div>  
+<script>  
+const $=id=>document.getElementById(id);  
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));  
+const uid=()=>Math.random().toString(36).slice(2,10);  
+// Catálogo embarcado de referência: avaliações aproximadas para a simulação, não estatísticas oficiais.  
+const ATHLETES=[  
+{name:'Neymar Jr.',aliases:['neymar','neymar junior'],pos:'Atacante',country:'Brasil',club:'Santos',atk:92,def:38,tec:96,fit:72,speed:82},  
+{name:'Vinícius Júnior',aliases:['vini jr','vinicius junior','vinicius'],pos:'Atacante',country:'Brasil',club:'Real Madrid',atk:94,def:35,tec:91,fit:86,speed:97},  
+{name:'Kylian Mbappé',aliases:['mbappe','kylian mbappe'],pos:'Atacante',country:'França',club:'  Madrid',atk:96,def:30,tec:91,fit:88,speed:98},  
+{name:'Lionel Messi',aliases:['messi','leo messi'],pos:'Atacante',country:'Argentina',club:'Inter Miami',atk:93,def:35,tec:99,fit:65,speed:78},  
+{name:'Cristiano Ronaldo',aliases:['cr7','ronaldo'],pos:'Atacante',country:'Portugal',club:'Al-Nassr',atk:94,def:40,tec:88,fit:91,speed:82},  
+{name:'Erling Haaland',aliases:['haaland'],pos:'Atacante',country:'Noruega',club:'Manchester City',atk:97,def:32,tec:82,fit:95,speed:89},  
+{name:'Mohamed Salah',aliases:['salah'],pos:'Atacante',country:'Egito',club:'Liverpool',atk:92,def:45,tec:91,fit:87,speed:90},  
+{name:'Rodrygo',aliases:['rodrygo goes'],pos:'Atacante',country:'Brasil',club:'Real Madrid',atk:88,def:42,tec:90,fit:82,speed:89},  
+{name:'Raphinha',aliases:['raphinha dias'],pos:'Atacante',country:'Brasil',club:'Barcelona',atk:89,def:48,tec:88,fit:87,speed:88},  
+{name:'Estevão',aliases:['estevao','estevao willian'],pos:'Atacante',country:'Brasil',club:'Chelsea',atk:85,def:42,tec:89,fit:78,speed:91},  
+{name:'Endrick',aliases:['endrick felipe'],pos:'Atacante',country:'Brasil',club:'Real Madrid',atk:84,def:39,tec:83,fit:82,speed:88},  
+{name:'Pedro',aliases:['pedro flamengo'],pos:'Atacante',country:'Brasil',club:'Flamengo',atk:89,def:36,tec:87,fit:84,speed:73},  
+{name:'Hulk',aliases:['hulk atletico'],pos:'Atacante',country:'Brasil',club:'Atlético-MG',atk:87,def:43,tec:89,fit:86,speed:77},  
+{name:'Arrascaeta',aliases:['de arrascaeta'],pos:'Meio-campista',country:'Uruguai',club:'Flamengo',atk:86,def:54,tec:94,fit:77,speed:75},  
+{name:'Jude Bellingham',aliases:['bellingham'],pos:'Meio-campista',country:'Inglaterra',club:'Real Madrid',atk:88,def:78,tec:91,fit:92,speed:84},  
+{name:'Kevin De Bruyne',aliases:['de bruyne','kdb'],pos:'Meio-campista',country:'Bélgica',club:'Manchester City',atk:87,def:62,tec:97,fit:78,speed:70},  
+{name:'Bruno Guimarães',aliases:['bruno guimaraes'],pos:'Meio-campista',country:'Brasil',club:'Newcastle',atk:76,def:83,tec:88,fit:88,speed:75},  
+{name:'Federico Valverde',aliases:['valverde'],pos:'Meio-campista',country:'Uruguai',club:'Real Madrid',atk:82,def:85,tec:86,fit:96,speed:89},  
+{name:'Alisson',aliases:['alisson becker'],pos:'Goleiro',country:'Brasil',club:'Liverpool',atk:20,def:94,tec:86,fit:87,speed:62},  
+{name:'Ederson',aliases:['ederson moraes'],pos:'Goleiro',country:'Brasil',club:'Manchester City',atk:22,def:91,tec:94,fit:83,speed:65},  
+{name:'Thibaut Courtois',aliases:['courtois'],pos:'Goleiro',country:'Bélgica',club:'Real Madrid',atk:15,def:96,tec:84,fit:88,speed:55},  
+{name:'Virgil van Dijk',aliases:['van dijk'],pos:'Defensor',country:'Países Baixos',club:'Liverpool',atk:60,def:96,tec:83,fit:94,speed:78},  
+{name:'Rúben Dias',aliases:['ruben dias'],pos:'Defensor',country:'Portugal',club:'Manchester City',atk:48,def:94,tec:82,fit:91,speed:69},  
+{name:'Marquinhos',aliases:['marquinhos'],pos:'Defensor',country:'Brasil',club:'Paris Saint-Germain',atk:53,def:91,tec:84,fit:88,speed:78},  
+{name:'Gabriel Magalhães',aliases:['gabriel arsenal'],pos:'Defensor',country:'Brasil',club:'Arsenal',atk:55,def:90,tec:79,fit:91,speed:73},  
+{name:'Germán Cano',aliases:['german cano','cano'],pos:'Atacante',country:'Argentina',club:'Fluminense',atk:88,def:35,tec:83,fit:79,speed:70},  
+{name:'Yuri Alberto',aliases:['yuri alberto'],pos:'Atacante',country:'Brasil',club:'Corinthians',atk:83,def:39,tec:78,fit:86,speed:87}  
+];  
+const normName=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();  
+const defaults=()=>({  
+  clubs:[],  
+  matches:[],  
+  players:[],  
+  rounds:[]  
+});  
+const SUPABASE_URL='https://qpjcycsgfhoijyqivktr.supabase.co';
+const SUPABASE_KEY='sb_publishable_u1YltlTh3ZohWur6TLuFAw_lCAooEDC';
+let db=JSON.parse(localStorage.getItem('brasileirao_db')||'null')||defaults(),admin=sessionStorage.getItem('brasileirao_admin')==='true',timer=null,activeMatch=null;
+let cloudReady=false,cloudSaving=false,lastCloudSnapshot='';  
+if(!Array.isArray(db.rounds)) db.rounds=[];  
+function save(){localStorage.setItem('brasileirao_db',JSON.stringify(db));render();if(cloudReady)pushCloudState()}
+async function pushCloudState(){if(cloudSaving)return;cloudSaving=true;try{const state=JSON.stringify(db);const res=await fetch(`${SUPABASE_URL}/rest/v1/site_state?id=eq.1`,{method:'PATCH',headers:{apikey:SUPABASE_KEY,Authorization:`Bearer ${SUPABASE_KEY}`,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({state:db,updated_at:new Date().toISOString()})});if(res.status===404||res.status===406)throw new Error('Tabela não encontrada');if(!res.ok)throw new Error(`Erro ao salvar (${res.status})`);lastCloudSnapshot=state}catch(e){console.error('Falha ao sincronizar com a nuvem:',e);$('adminStatus').title='Não foi possível sincronizar com a nuvem. Confira a configuração do Supabase.'}finally{cloudSaving=false}}
+async function pullCloudState(){try{const res=await fetch(`${SUPABASE_URL}/rest/v1/site_state?id=eq.1&select=state`,{headers:{apikey:SUPABASE_KEY,Authorization:`Bearer ${SUPABASE_KEY}`}});if(!res.ok)throw new Error(`Erro ao carregar (${res.status})`);const rows=await res.json();if(rows.length&&rows[0].state&&typeof rows[0].state==='object'){const remote=rows[0].state;const remoteHasData=(remote.clubs||[]).length||(remote.matches||[]).length||(remote.players||[]).length;if(remoteHasData){if(!admin){db=remote;if(!Array.isArray(db.rounds))db.rounds=[];localStorage.setItem('brasileirao_db',JSON.stringify(db));render()}lastCloudSnapshot=JSON.stringify(remote)}else if((db.clubs||[]).length||(db.matches||[]).length){cloudReady=true;await pushCloudState()}}else if(!lastCloudSnapshot){cloudReady=true;await pushCloudState()}cloudReady=true;if(admin&&db.matches.some(m=>m.status==='live'))runTimer()}catch(e){console.error('Falha ao carregar dados compartilhados:',e);$('adminStatus').title='Sem conexão com o banco compartilhado; os dados locais continuam disponíveis.'}}
+  
+function toast(t){$('toast').textContent=t;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),2400)}  
+function club(id){return db.clubs.find(c=>c.id===id)||{name:'Clube removido',short:'???',logo:''}}  
+function players(id){return db.players.filter(p=>p.clubId===id)}  
+function avg(id,key){let a=players(id);return a.length?a.reduce((s,p)=>s+p[key],0)/a.length:60}  
+function matchCard(m){let h=club(m.home),a=club(m.away),live=m.status==='live';return `<div class="matchrow"><div class="match"><div class="club"><img class="crest" src="${h.logo||''}" onerror="this.style.visibility='hidden'"><span class="clubname">${esc(h.name)}</span></div><div class="score">${m.status==='scheduled'?'VS':m.hg+' : '+m.ag}<small>${live?`<span style="color:#ff6a72">● AO VIVO</span> ${minuteLabel(m)}'`:m.status==='finished'?'ENCERRADO':'AGENDADO'}</small></div><div class="club"><span class="clubname">${esc(a.name)}</span><img class="crest" src="${a.logo||''}" onerror="this.style.visibility='hidden'"></div></div><div class="actions"><button class="secondary" onclick="openMatch('${m.id}')">Acompanhar partida</button>${admin?`<button class="danger" onclick="deleteMatch('${m.id}')">Excluir</button>`:''}</div></div>`}  
+function render(){ $('sGames').textContent=db.matches.length;$('sClubs').textContent=db.clubs.length;$('sLive').textContent=db.matches.filter(m=>m.status==='live').length;$('sGoals').textContent=db.matches.reduce((s,m)=>s+(m.hg||0)+(m.ag||0),0);  
+let sorted=[...db.matches].sort((a,b)=>(b.status==='live')-(a.status==='live'));  
+$('featured').innerHTML=sorted.length?sorted.slice(0,3).map(matchCard).join(''):'<div class="empty">Nenhuma partida cadastrada. O administrador pode criar o primeiro confronto.</div>';  
+$('upcoming').innerHTML=sorted.filter(m=>m.status==='scheduled').map(matchCard).join('')||'<div class="empty">Não há partidas agendadas.</div>';  
+$('allMatches').innerHTML=sorted.map(matchCard).join('')||'<div class="empty">Nenhum jogo cadastrado.</div>';  
+$('clubList').innerHTML=db.clubs.length?`<div class="grid">${db.clubs.map(c=>`<div class="card span4"><div class="match"><img class="crest" src="${c.logo||''}" onerror="this.style.visibility='hidden'"><b>${esc(c.name)}</b><span class="badge">${players(c.id).length} jogadores</span></div></div>`).join('')}</div>`:'<div class="empty">Os clubes cadastrados aparecerão aqui.</div>';  
+let rows=db.clubs.map(c=>({c,p:db.matches.filter(m=>m.status==='finished'&&(m.home===c.id||m.away===c.id))})).map(x=>{let w=0,d=0,l=0,gp=0,gc=0;x.p.forEach(m=>{let home=m.home===x.c.id, a=home?m.hg:m.ag,b=home?m.ag:m.hg;gp+=a;gc+=b;if(a>b)w++;else if(a===b)d++;else l++});return {name:x.c.name,p:x.p.length,w,d,l,gp,gc,pts:w*3+d}}).sort((a,b)=>b.pts-a.pts||(b.gp-b.gc)-(a.gp-a.gc));  
+$('standings').innerHTML=rows.length?`<table class="table"><thead><tr><th>#</th><th>Clube</th><th>J</th><th>V</th><th>E</th><th>D</th><th>SG</th><th>PTS</th></tr></thead><tbody>${rows.map((r,i)=>`<tr><td>${i+1}</td><td><b>${esc(r.name)}</b></td><td>${r.p}</td><td>${r.w}</td><td>${r.d}</td><td>${r.l}</td><td>${r.gp-r.gc}</td><td><b>${r.pts}</b></td></tr>`).join('')}</tbody></table>`:'<div class="empty">A classificação será formada após os jogos encerrados.</div>';  
+// ==========================================  
+// ARTILHARIA E ASSISTÊNCIAS  
+// ==========================================  const scorerStats = {};
+const assistStats = {};
+
+db.matches.forEach(m => {
+(m.goalRecords || []).forEach(g => {
+
+if(g.scorerId){  
+  if(!scorerStats[g.scorerId]){  
+    scorerStats[g.scorerId] = {  
+      id:g.scorerId,  
+      name:g.scorerName,  
+      clubId:g.clubId,  
+      goals:0  
+    };  
+  }  
+
+  scorerStats[g.scorerId].goals++;  
+}  
+
+if(g.assistId){  
+  if(!assistStats[g.assistId]){  
+    assistStats[g.assistId] = {  
+      id:g.assistId,  
+      name:g.assistName,  
+      clubId:g.clubId,  
+      assists:0  
+    };  
+  }  
+
+  assistStats[g.assistId].assists++;  
+}
+
+});
+});
+
+const topScorers = Object.values(scorerStats)
+.sort((a,b)=>b.goals-a.goals || a.name.localeCompare(b.name));
+
+const topAssists = Object.values(assistStats)
+.sort((a,b)=>b.assists-a.assists || a.name.localeCompare(b.name));
+
+$('topScorers').innerHTML = topScorers.length
+? `<table class="table"><thead><tr><th>#</th><th>Jogador</th><th>Clube</th><th>Gols</th></tr></thead><tbody>${topScorers.map((p,i)=>`<tr><td>${i+1}</td><td><b>${esc(p.name)}</b></td><td>${esc(club(p.clubId).name)}</td><td><b>${p.goals}</b></td></tr>`).join('')}</tbody></table>`
+: '<div class="empty">Ainda não há gols registrados.</div>';
+
+$('topAssists').innerHTML = topAssists.length
+? `<table class="table"><thead><tr><th>#</th><th>Jogador</th><th>Clube</th><th>Assistências</th></tr></thead><tbody>${topAssists.map((p,i)=>`<tr><td>${i+1}</td><td><b>${esc(p.name)}</b></td><td>${esc(club(p.clubId).name)}</td><td><b>${p.assists}</b></td></tr>`).join('')}</tbody></table>`
+: '<div class="empty">Ainda não há assistências registradas.</div>';
+let opts=db.clubs.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('');['playerClub','homeTeam','awayTeam'].forEach(id=>$(id).innerHTML=opts||'<option value="">Cadastre um clube</option>');
+$('matchControl').innerHTML=db.matches.map(m=>`<option value="${m.id}">${esc(club(m.home).name)} x ${esc(club(m.away).name)}</option>`).join('')||'<option value="">Sem partidas</option>';
+// Atualizar seletor de rodadas
+$('matchRound').innerHTML =
+'<option value="">Sem rodada</option>' +
+(db.rounds || []).map(r => `<option value="${r.id}">${esc(r.name)}</option>`).join('');
+
+// Mostrar rodadas cadastradas
+$('roundList').innerHTML = (db.rounds || []).map(r => `
+
+  <div class="card" style="margin:10px 0">  
+    <h3>${esc(r.name)}</h3>  
+    <p>Data: ${new Date(r.date).toLocaleString('pt-BR')}</p>  
+    <p>Status: ${r.started ? 'Iniciada' : 'Agendada'}</p>  
+    <button onclick="startRound('${r.id}')">Iniciar rodada</button>  
+    <button class="danger" onclick="deleteRound('${r.id}')">Excluir rodada</button>  
+  </div>  
+`).join('') || '<p class="muted">Nenhuma rodada cadastrada.</p>';  
+$('adminStatus').textContent=admin?'Administrador conectado':'Visitante';$('admin').classList.toggle('active',admin&&document.querySelector('.nav button.active')===null);  
+$('rosters').innerHTML=db.clubs.map(c=>`  
+  <div class="roster-head">  
+    <h4>${esc(c.name)}</h4>  
+    <button class="danger" onclick="deleteClub('${c.id}')">  
+      🗑 Excluir clube  
+    </button>  
+  </div>  
+  ${players(c.id).length?`  
+    <table class="table">  
+      <tr>  
+        <th>Jogador</th><th>Posição</th><th>ATQ</th>  
+        <th>DEF</th><th>TÉC</th><th>FÍS</th><th></th>  
+      </tr>  
+      ${players(c.id).map(p=>`  
+        <tr>  
+          <td>${esc(p.name)}</td>  
+          <td>${esc(p.pos)}</td>  
+          <td>${p.atk}</td>  
+          <td>${p.def}</td>  
+          <td>${p.tec}</td>  
+          <td>${p.fit}</td>  
+          <td>  
+            <button class="danger" onclick="deletePlayer('${p.id}')">×</button>  
+          </td>  
+        </tr>  
+      `).join('')}  
+    </table>  
+  `:'<p class="muted">Nenhum jogador cadastrado.</p>'}  
+`).join('')||'<div class="empty">Cadastre clubes para montar os elencos.</div>';  
+// Mantém o acompanhamento da partida aberto durante a simulação  
+if(activeMatch && $('jogos').classList.contains('active')){  
+  const currentMatch = db.matches.find(m => m.id === activeMatch);  if(currentMatch){
+openMatch(activeMatch);
+}else{
+activeMatch = null;
+}
+}
+}
+function showTab(tab){document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));$(tab).classList.add('active')}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+$('adminBtn').onclick=()=>admin?showTab('admin'):$('modal').classList.remove('hidden');$('closeModal').onclick=()=>$('modal').classList.add('hidden');
+$('login').onclick=()=>{if($('loginUser').value==='adm2301'&&$('loginPass').value==='2301'){admin=true;sessionStorage.setItem('brasileirao_admin','true');$('modal').classList.add('hidden');showTab('admin');render();toast('Acesso administrativo liberado.')}else toast('Usuário ou senha incorretos.')};
+$('logout').onclick=()=>{admin=false;sessionStorage.removeItem('brasileirao_admin');showTab('inicio');render();toast('Sessão encerrada.')};
+function requireAdmin(){if(!admin){toast('Entre como administrador.');return false}return true}
+$('athleteSuggestions').innerHTML=ATHLETES.map(a=>`<option value="${a.name}"></option>`).join('');
+function findAthlete(q){
+let n=normName(q);
+
+if(!n)return null;
+
+return ATHLETES.find(
+a=>normName(a.name)===n||
+a.aliases.some(x=>normName(x)===n)
+) || ATHLETES.find(
+a=>normName(a.name).includes(n)&&n.length>3
+);
+}
+function updateOverall(){let ids=['playerAtk','playerDef','playerTec','playerFit','playerSpeed'];let vals=ids.map(id=>Number($(id).value)||0);$('playerOverall').value=Math.round(vals.reduce((a,b)=>a+b,0)/vals.length)}
+['playerAtk','playerDef','playerTec','playerFit','playerSpeed'].forEach(id=>$(id).addEventListener('input',updateOverall));
+$('recognizePlayer').onclick=()=>{if(!requireAdmin())return;let a=findAthlete($('playerLookup').value);if(!a){$('recognitionInfo').textContent='Atleta não encontrado no catálogo local. Você pode preencher os dados manualmente ou tentar o nome completo.';toast('Atleta não encontrado.');return}$('playerName').value=a.name;$('playerPos').value=a.pos;$('playerCountry').value=a.country;$('playerRealClub').value=a.club;$('playerAtk').value=a.atk;$('playerDef').value=a.def;$('playerTec').value=a.tec;$('playerFit').value=a.fit;$('playerSpeed').value=a.speed;updateOverall();$('recognitionInfo').textContent=`✓ ${a.name} reconhecido • ${a.country} • ${a.club}. Atributos de referência preenchidos automaticamente; revise antes de salvar.`;toast('Atleta reconhecido!')};
+$('addClub').onclick=async()=>{if(!requireAdmin())return;let name=$('clubName').value.trim();if(!name)return toast('Informe o nome do clube.');let file=$('clubLogo').files[0],logo='';if(file)logo=await new Promise(res=>{let r=new FileReader();r.onload=()=>res(r.result);r.readAsDataURL(file)});db.clubs.push({id:uid(),name,short:$('clubShort').value.trim().toUpperCase(),logo});$('clubName').value='';$('clubShort').value='';$('clubLogo').value='';save();toast('Clube cadastrado!')};
+$('addPlayer').onclick=()=>{if(!requireAdmin())return;let name=$('playerName').value.trim(),clubId=$('playerClub').value;if(!name||!clubId)return toast('Informe o jogador e o clube.');let val=id=>Math.max(0,Math.min(100,Number($(id).value)||0));db.players.push({id:uid(),clubId,name,pos:$('playerPos').value,country:$('playerCountry').value,realClub:$('playerRealClub').value,atk:val('playerAtk'),def:val('playerDef'),tec:val('playerTec'),fit:val('playerFit'),speed:val('playerSpeed'),overall:val('playerOverall')});$('playerName').value='';$('playerLookup').value='';$('playerCountry').value='';$('playerRealClub').value='';save();toast('Jogador adicionado ao elenco!')};
+$('addMatch').onclick=()=>{
+if(!requireAdmin())return;
+
+let home=$('homeTeam').value;
+let away=$('awayTeam').value;
+
+if(!home||!away||home===away)
+return toast('Escolha dois clubes diferentes.');
+
+db.matches.push({
+id:uid(),
+home,
+away,
+roundId:$('matchRound').value || null,
+competition:$('competition').value,
+stadium:$('stadium').value,
+status:'scheduled',
+minute:0,
+hg:0,
+ag:0,
+events:[],
+goalRecords:[],
+stats:{
+shotsH:0,shotsA:0,onH:0,onA:0,
+cornersH:0,cornersA:0,
+foulsH:0,foulsA:0,
+yellowH:0,yellowA:0,
+possH:50
+},
+best:''
+});
+
+save();
+toast('Partida agendada!');
+};
+function getMatch(){return db.matches.find(m=>m.id===$('matchControl').value)}
+$('startMatch').onclick=()=>{
+if(!requireAdmin())return;
+
+let m=getMatch();
+if(!m)return;
+
+if(m.status==='finished')
+return toast('Esta partida já terminou.');
+
+if(!m.lineups){
+m.lineups={
+home:getStartingEleven(m.home).map(p=>p.id),
+away:getStartingEleven(m.away).map(p=>p.id)
+};
+}
+
+m.status='live';
+activeMatch=m.id;
+
+save();
+runTimer();
+toast('Simulação iniciada!');
+};
+$('pauseMatch').onclick=()=>{if(!requireAdmin())return;clearInterval(timer);timer=null;toast('Simulação pausada.')};
+$('resetMatch').onclick=()=>{
+if(!requireAdmin())return;
+
+let m=getMatch();
+if(!m)return;
+
+if(!confirm('Reiniciar placar e eventos desta partida?'))return;
+
+m.status='scheduled';
+m.minute=0;
+
+m.addedFirst=null;
+m.addedSecond=null;
+m.secondHalfStarted=false;
+
+m.hg=0;
+m.ag=0;
+m.events=[];
+m.goalRecords=[];
+m.best='';
+m.lineups=null;
+
+m.stats={
+shotsH:0,shotsA:0,
+onH:0,onA:0,
+cornersH:0,cornersA:0,
+foulsH:0,foulsA:0,
+yellowH:0,yellowA:0,
+possH:50
+};
+
+save();
+toast('Partida reiniciada.');
+};
+function minuteLabel(m, minute=m.minute){
+if(!m.secondHalfStarted && minute>45){
+return `45+${minute-45}`;
+}
+
+if(m.secondHalfStarted && minute>90){
+return `90+${minute-90}`;
+}
+
+return minute;
+}
+
+function addEvent(m,txt,type='normal'){
+m.events.unshift({
+minute:minuteLabel(m),
+text:txt,
+type
+});
+}
+function pick(a){
+return a[Math.floor(Math.random()*a.length)];
+}
+
+function playerRating(p){
+const pos=normName(p.pos);
+const atk=Number(p.atk)||0;
+const def=Number(p.def)||0;
+const tec=Number(p.tec)||0;
+const fit=Number(p.fit)||0;
+const speed=Number(p.speed)||0;
+
+if(pos==='goleiro'){
+return Math.round(def*.65+tec*.15+fit*.10+speed*.10);
+}
+
+if(pos.includes('atacante')){
+return Math.round(atk*.35+tec*.30+speed*.20+fit*.15);
+}
+
+if(pos.includes('meio')||pos.includes('volante')||pos==='meia'){
+return Math.round(atk*.20+def*.20+tec*.35+fit*.15+speed*.10);
+}
+
+return Math.round(def*.35+tec*.20+fit*.20+speed*.15+atk*.10);
+}
+
+function getStartingEleven(clubId){
+const squad=players(clubId).slice();
+
+const sortBest=(list)=>list.sort(
+(a,b)=>playerRating(b)-playerRating(a)
+);
+
+const isGoalkeeper=p=>normName(p.pos)==='goleiro';
+
+const isDefender=p=>[
+'defensor','zagueiro','lateral',
+'lateral direito','lateral esquerdo'
+].includes(normName(p.pos));
+
+const isMidfielder=p=>[
+'meio campista','meia','volante'
+].includes(normName(p.pos));
+
+const isForward=p=>normName(p.pos)==='atacante';
+
+const selected=[];
+
+function addBest(list,quantity){
+sortBest(list.filter(p=>!selected.some(s=>s.id===p.id)))
+.slice(0,quantity)
+.forEach(p=>selected.push(p));
+}
+
+addBest(squad.filter(isGoalkeeper),1);
+addBest(squad.filter(isDefender),4);
+addBest(squad.filter(isMidfielder),3);
+addBest(squad.filter(isForward),3);
+
+if(selected.length<11){
+addBest(squad.filter(p=>!isGoalkeeper(p)),11-selected.length);
+}
+
+return selected;
+}
+
+function matchPlayers(m,clubId){
+const side=clubId===m.home?'home':'away';
+const ids=m.lineups?.[side];
+
+if(Array.isArray(ids)){
+return players(clubId).filter(p=>ids.includes(p.id));
+}
+
+return getStartingEleven(clubId);
+}
+
+function scorer(id,m=null){
+const ps=m
+?matchPlayers(m,id).filter(p=>normName(p.pos)!=='goleiro')
+:getStartingEleven(id).filter(p=>normName(p.pos)!=='goleiro');
+
+return ps.length?pick(ps).name:'um jogador da equipe';
+}
+
+function scorer(id,m=null){
+const ps=(m?matchPlayers(m,id):getStartingEleven(id))
+.filter(p=>normName(p.pos)!=='goleiro');
+
+return ps.length?pick(ps).name:'um jogador da equipe';
+}
+
+function keeper(id,m=null){
+const ps=(m?matchPlayers(m,id):getStartingEleven(id))
+.filter(p=>normName(p.pos)==='goleiro');
+
+return ps.length?ps[0].name:'o goleiro';
+}
+
+function teamRatings(clubId,m=null){
+const eleven=m?matchPlayers(m,clubId):getStartingEleven(clubId);
+const fieldPlayers=eleven.filter(p=>normName(p.pos)!=='goleiro');
+const goalkeeperPlayer=eleven.find(p=>normName(p.pos)==='goleiro');
+
+function average(list,key,fallback=60){
+if(!list.length)return fallback;
+return list.reduce((sum,p)=>sum+(Number(p[key])||0),0)/list.length;
+}
+
+return {
+attack:(average(fieldPlayers,'atk')+average(fieldPlayers,'tec'))/2,
+defense:average(fieldPlayers,'def'),
+goalkeeper:goalkeeperPlayer?playerRating(goalkeeperPlayer):60,
+tech:average(fieldPlayers,'tec')
+};
+}
+
+function tick(m){
+if(m.status!=='live')return;
+
+m.minute++;
+
+let h=club(m.home);
+let a=club(m.away);
+
+let hs=matchPlayers(m,m.home);
+let as=matchPlayers(m,m.away);
+
+if(!m.lineups){
+m.lineups={
+home:getStartingEleven(m.home).map(p=>p.id),
+away:getStartingEleven(m.away).map(p=>p.id)
+};
+}
+
+let ratingH=teamRatings(m.home,m);
+let ratingA=teamRatings(m.away,m);
+
+let powerH=ratingH.attack+5+(m.minute<45?2:0);
+let powerA=ratingA.attack;
+
+let event=Math.random();
+
+if(event<.10){
+let home=Math.random()<(powerH+10)/(powerH+powerA+10);
+let team=home?h:a;
+let opp=home?a:h;
+let id=home?m.home:m.away;
+
+m.stats[home?'foulsH':'foulsA']++;  
+
+if(Math.random()<.18){  
+  m.stats[home?'yellowH':'yellowA']++;  
+  addEvent(m,`🟨 Cartão amarelo para ${scorer(id)} (${team.name}) por falta em ${opp.name}.`,'card');  
+}else{  
+  addEvent(m,`${team.name} comete falta no meio-campo. Cobrança para ${opp.name}.`);  
+}
+
+}
+else if(event<.17){
+let home=Math.random()<(powerH+10)/(powerH+powerA+10);
+m.stats[home?'cornersH':'cornersA']++;
+addEvent(m,`🚩 Escanteio para ${home?h.name:a.name}. A defesa se posiciona na área.`);
+}
+else if(event<.23){
+let home=Math.random()<(powerH+10)/(powerH+powerA+10);
+let team=home?h:a;
+m.stats[home?'shotsH':'shotsA']++;
+addEvent(m,`🔄 Substituição em ${team.name}: mudança tática para renovar o ataque.`);
+}
+else if(event<.62){
+let home=Math.random()<(powerH+12)/(powerH+powerA+12);
+let team=home?h:a;
+let id=home?m.home:m.away;
+let opp=home?a:h;
+let oid=home?m.away:m.home;
+let p=scorer(id,m);
+
+const attackingRating=home?ratingH:ratingA;  
+const defendingRating=home?ratingA:ratingH;  
+
+if(Math.random()<.36){  
+  m.stats[home?'shotsH':'shotsA']++;  
+  m.stats[home?'onH':'onA']++;  
+
+  const goalChance=Math.max(0.12,Math.min(0.40,  
+    0.28+  
+    (attackingRating.attack-70)*0.004-  
+    (defendingRating.defense-65)*0.0025-  
+    (defendingRating.goalkeeper-75)*0.0015  
+  ));
+
+if(Math.random() < goalChance){
+if(home)m.hg++;
+else m.ag++;
+
+const teamPlayers=matchPlayers(m,id)  
+      .filter(player=>normName(player.pos)!=='goleiro');  
+
+    const goalScorer=teamPlayers.length?pick(teamPlayers):null;  
+
+    const possibleAssists=teamPlayers.filter(  
+      player=>goalScorer&&player.id!==goalScorer.id  
+    );  
+
+    const assistPlayer=possibleAssists.length&&Math.random()<.75  
+      ?pick(possibleAssists)  
+      :null;  
+
+    if(!Array.isArray(m.goalRecords))m.goalRecords=[];  
+
+    if(goalScorer){  
+      m.goalRecords.push({  
+        minute:m.minute,  
+        scorerId:goalScorer.id,  
+        scorerName:goalScorer.name,  
+        clubId:id,  
+        assistId:assistPlayer?assistPlayer.id:null,  
+        assistName:assistPlayer?assistPlayer.name:null  
+      });  
+    }  
+
+    const scorerText=goalScorer?goalScorer.name:p;  
+    const assistText=assistPlayer?` Assistência de ${assistPlayer.name}!`:' Gol sem assistência registrada!';  
+
+    addEvent(m,`⚽ GOOOOOL! ${scorerText}, do ${team.name}!${assistText}`,'goal');  
+  }else{  
+    addEvent(m,`🧤 Que defesa de ${keeper(oid,m)}! ${p} finaliza e o goleiro de ${opp.name} salva.`,'save');  
+  }  
+}else{  
+  addEvent(m,`${team.name} avança pelo ${pick(['lado direito','corredor esquerdo','meio-campo'])}. ${p} tenta a jogada, mas a defesa afasta.`);  
+}
+
+}
+else{
+addEvent(m,`Disputa intensa no meio-campo. ${pick([h.name,a.name])} recupera a posse e organiza a saída.`);
+}
+
+m.stats.possH=Math.max(25,Math.min(75,m.stats.possH+(Math.random()*8-4)+(powerH>powerA?1:-1)));
+
+// Acréscimos do primeiro tempo
+if(m.minute===45 && !m.secondHalfStarted && m.addedFirst==null){
+m.addedFirst=Math.floor(Math.random()*5)+1;
+
+addEvent(m,`⏱️ O árbitro anuncia ${m.addedFirst} minuto(s) de acréscimo no primeiro tempo.`);
+
+}
+
+// Intervalo após os acréscimos
+if(
+!m.secondHalfStarted &&
+m.addedFirst!=null &&
+m.minute>=45+m.addedFirst
+){
+addEvent(m,'⏸️ Fim do primeiro tempo! Intervalo.','normal');
+
+m.secondHalfStarted=true;  
+m.minute=45;
+
+}
+
+// Acréscimos do segundo tempo
+if(m.secondHalfStarted && m.minute===90 && m.addedSecond==null){
+m.addedSecond=Math.floor(Math.random()*5)+1;
+
+addEvent(m,`⏱️ O árbitro anuncia ${m.addedSecond} minuto(s) de acréscimo no segundo tempo.`);
+
+}
+
+// Apito final após os acréscimos
+if(
+m.secondHalfStarted &&
+m.addedSecond!=null &&
+m.minute>=90+m.addedSecond
+){
+m.status='finished';
+
+addEvent(m,`🏁 Fim de jogo! ${h.name} ${m.hg} x ${m.ag} ${a.name}.`,'goal');  
+
+let all=[  
+  ...matchPlayers(m,m.home),  
+  ...matchPlayers(m,m.away)  
+].filter(p=>normName(p.pos)!=='goleiro');  
+
+m.best=all.length  
+  ?pick(all).name  
+  :'Destaque não definido';  
+
+toast('Partida encerrada!');
+
+}
+
+save();
+}
+
+function runTimer(){
+clearInterval(timer);
+
+timer=setInterval(()=>{
+const liveMatches=db.matches.filter(m=>m.status==='live');
+
+if(!liveMatches.length){  
+  clearInterval(timer);  
+  timer=null;  
+  return;  
+}  
+
+liveMatches.forEach(m=>tick(m));
+
+},3000);
+}
+function checkScheduledRounds(){
+const now=Date.now();
+let changed=false;
+
+(db.rounds||[]).forEach(round=>{
+if(round.started || !round.date) return;
+
+const time=new Date(round.date).getTime();  
+
+if(!Number.isFinite(time)||now<time)return;  
+
+const matches=db.matches.filter(  
+  m=>m.roundId===round.id && m.status==='scheduled'  
+);  
+
+if(!matches.length)return;  
+
+round.started=true;  
+
+matches.forEach(m=>{  
+  m.lineups={  
+    home:getStartingEleven(m.home).map(p=>p.id),  
+    away:getStartingEleven(m.away).map(p=>p.id)  
+  };  
+
+  m.status='live';  
+});  
+
+changed=true;
+
+});
+
+if(changed){
+save();
+runTimer();
+}
+}
+
+setInterval(checkScheduledRounds,1000);
+$('createRound').onclick=()=>{
+if(!requireAdmin())return;
+const name=$('roundName').value.trim();
+const date=$('roundDate').value;
+
+if(!name||!date)
+return toast('Preencha o nome e a data da rodada.');
+
+db.rounds.push({
+id:uid(),
+name,
+date:new Date(date).toISOString(),
+started:false
+});
+
+$('roundName').value='';
+$('roundDate').value='';
+save();
+toast('Rodada criada!');
+};
+
+function startRound(id){
+if(!requireAdmin())return;
+
+const round=db.rounds.find(r=>r.id===id);
+if(!round)return;
+
+const matches=db.matches.filter(
+m=>m.roundId===id && m.status==='scheduled'
+);
+
+if(!matches.length)
+return toast('Essa rodada ainda não possui partidas agendadas.');
+
+round.started=true;
+
+matches.forEach(m=>{
+m.lineups={
+home:getStartingEleven(m.home).map(p=>p.id),
+away:getStartingEleven(m.away).map(p=>p.id)
+};
+
+m.status='live';
+
+});
+
+save();
+runTimer();
+toast('Rodada iniciada!');
+}
+
+function deleteRound(id){
+if(!requireAdmin())return;
+
+if(!confirm('Excluir esta rodada? As partidas serão mantidas sem rodada.'))
+return;
+
+db.rounds=db.rounds.filter(r=>r.id!==id);
+db.matches.forEach(m=>{
+if(m.roundId===id)m.roundId=null;
+});
+
+save();
+toast('Rodada excluída.');
+}
+function openMatch(id){let m=db.matches.find(x=>x.id===id);if(!m)return;activeMatch=id;showTab('jogos');let h=club(m.home),a=club(m.away);$('allMatches').innerHTML=`<div class="card"><div class="eyebrow">${esc(m.competition||'BRASILEIRÃO')} • ${esc(m.stadium||'ESTÁDIO NÃO INFORMADO')}</div><div class="match" style="padding:20px 0"><div class="club"><img class="crest" src="${h.logo||''}"><b>${esc(h.name)}</b></div><div class="score">${m.hg} : ${m.ag}<small>${m.status==='live'?`AO VIVO • ${minuteLabel(m)}'`:m.status==='finished'?'ENCERRADO':'AGUARDANDO INÍCIO'}</small></div><div class="club"><b>${esc(a.name)}</b><img class="crest" src="${a.logo||''}"></div></div><div class="statgrid"><div class="stat"><b>${m.stats.shotsH}</b><small>Finalizações ${esc(h.short||h.name)}</small></div><div class="stat"><b>${m.stats.shotsA}</b><small>Finalizações ${esc(a.short||a.name)}</small></div><div class="stat"><b>${m.stats.cornersH+m.stats.cornersA}</b><small>Escanteios</small></div><div class="stat"><b>${m.stats.foulsH+m.stats.foulsA}</b><small>Faltas</small></div></div><h3 style="margin-top:20px">Posse de bola</h3><div class="match"><b>${Math.round(m.stats.possH)}%</b><b>${100-Math.round(m.stats.possH)}%</b></div><div class="bar"><i style="width:${m.stats.possH}%"></i></div><div class="grid" style="margin-top:18px"><div class="card span6"><h3>🗞️ Narração dos lances</h3><div>${m.events.length?m.events.map(e=>`<div class="event"><span class="minute">${e.minute}'</span><p>${esc(e.text)}</p></div>`).join(''):'<div class="empty">A partida ainda não começou.</div>'}</div></div><div class="card span6"><h3>⭐ Destaque da partida</h3><p>${m.best?`<b>${esc(m.best)}</b> foi escolhido como melhor jogador da partida.`:'O destaque será definido ao apito final.'}</p><h3>🧠 Análise da simulação</h3><p class="muted">O motor considera atributos médios de ataque e técnica, defesa, mando de campo e aleatoriedade controlada para gerar os acontecimentos.</p>${admin?'<p class="pill">Controle administrativo ativo</p>':''}</div></div><div class="actions"><button class="secondary" onclick="activeMatch=null;render();showTab('jogos')">← Voltar aos jogos</button></div></div>`}
+function deleteMatch(id){if(!requireAdmin())return;db.matches=db.matches.filter(m=>m.id!==id);save()}
+function deletePlayer(id){if(!requireAdmin())return;db.players=db.players.filter(p=>p.id!==id);save()}
+function deleteClub(id){
+if(!requireAdmin())return;
+
+const team=db.clubs.find(c=>c.id===id);
+if(!team)return;
+
+if(!confirm(
+`Deseja excluir o clube ${team.name}?\n\nTodos os jogadores e partidas desse clube também serão excluídos.`
+))return;
+
+const relatedMatches=db.matches.filter(
+m=>m.home===id||m.away===id
+);
+
+if(relatedMatches.some(m=>m.id===activeMatch)){
+clearInterval(timer);
+timer=null;
+activeMatch=null;
+}
+
+db.players=db.players.filter(p=>p.clubId!==id);
+
+db.matches=db.matches.filter(
+m=>m.home!==id&&m.away!==id
+);
+
+db.clubs=db.clubs.filter(c=>c.id!==id);
+
+save();
+toast(`Clube ${team.name} excluído!`);
+}
+
+// ==========================================
+// CADASTRO INICIAL DOS 5 CLUBES
+// 11 jogadores por clube, sem duplicações
+// ==========================================
+
+const initialTeams = [
+{
+name: "Palmeiras",
+short: "PAL",
+players: [
+["Marcelo Lomba","Goleiro"],
+["Piquerez","Defensor"],
+["Mayke","Defensor"],
+["Murilo","Defensor"],
+["Naves","Defensor"],
+["Aníbal Moreno","Meio-campista"],
+["Richard Ríos","Meio-campista"],
+["Felipe Anderson","Meio-campista"],
+["Zé Rafael","Meio-campista"],
+["Rony","Atacante"],
+["Luighi","Atacante"]
+]
+},
+{
+name: "Esperança Futebol Clube",
+short: "EFC",
+players: [
+["Gabriel Werneck","Goleiro"],
+["Lorenzo","Defensor"],
+["Pedro Lima","Defensor"],
+["Murillo (Nottingham Forest)","Defensor"],
+["Nenê","Meio-campista"],
+["Lucas Lima","Meio-campista"],
+["Jean Carlos","Meio-campista"],
+["Maycon","Meio-campista"],
+["Neymar Junior","Atacante"],
+["Malcom","Atacante"],
+["Wallace Yan","Atacante"]
+]
+},
+{
+name: "Flamengo",
+short: "FLA",
+players: [
+["Matheus Cunha","Goleiro"],
+["Alex Sandro","Defensor"],
+["Matías Viña","Defensor"],
+["Cleiton","Defensor"],
+["João Victor","Defensor"],
+["Arrascaeta","Meio-campista"],
+["De La Cruz","Meio-campista"],
+["Erick Pulgar","Meio-campista"],
+["Allan","Meio-campista"],
+["Luiz Araújo","Atacante"],
+["Everton Cebolinha","Atacante"]
+]
+},
+{
+name: "Sociedade Esportiva Império",
+short: "SEI",
+players: [
+// Goleiros
+["Hugo Souza", "Goleiro"],
+["Weverton", "Goleiro"],
+
+// Laterais  
+["Giay", "Defensor"],  
+["Guilherme Arana", "Defensor"],  
+["Nathan Mendes", "Defensor"],  
+["Matheuzinho", "Defensor"],  
+
+// Zagueiros  
+["Gustavo Gómez", "Defensor"],  
+["Vitão", "Defensor"],  
+["Rodrigo Ely", "Defensor"],  
+["Adryelson", "Defensor"],  
+
+// Volantes  
+["Matheus Henrique", "Meio-campista"],  
+["Danilo", "Meio-campista"],  
+["Ederson", "Meio-campista"],  
+["Lucas Romero", "Meio-campista"],  
+
+// Meias  
+["Everton Ribeiro", "Meio-campista"],  
+["Gustavo Scarpa", "Meio-campista"],  
+["Maurício", "Meio-campista"],  
+["Gabriel Bontempo", "Meio-campista"],  
+
+// Atacantes  
+["Hulk", "Atacante"],  
+["Vitor Roque", "Atacante"],  
+["Flaco López", "Atacante"],  
+["Memphis Depay", "Atacante"],  
+["Kevin Viveros", "Atacante"]
+
+]
+},
+{
+name: "Candeias FC",
+short: "CFC",
+players: [
+["Fernando Miguel","Goleiro"],
+["Tubarão","Defensor"],
+["Ramos","Defensor"],
+["Titi","Defensor"],
+["Thiago Martins","Defensor"],
+["Noriega","Meio-campista"],
+["Liziero","Meio-campista"],
+["Hakim Ziyech","Meio-campista"],
+["Robinho Jr","Atacante"],
+["Barletta","Atacante"],
+["Martin Braithwaite","Atacante"]
+]
+},
+{
+name: "Santos FC",
+short: "SAN",
+players: [
+["Gabriel Brazão", "Goleiro"],
+["João Basso", "Defensor"],
+["Luan Peres", "Defensor"],
+["Gil", "Defensor"],
+["Hayner", "Defensor"],
+["João Schmidt", "Meio-campista"],
+["Diego Pituca", "Meio-campista"],
+["Tomás Rincón", "Meio-campista"],
+["Otero", "Meio-campista"],
+["Weslley Patati", "Atacante"],
+["Julio Furch", "Atacante"]
+]
+},
+{
+name: "Atlântico FC",
+short: "AFC",
+players: [
+// Titulares
+["Everson", "Goleiro"],
+["Mailton", "Defensor"],
+["Fabrício Bruno", "Defensor"],
+["Gustavo Henrique", "Defensor"],
+["Luciano Juba", "Defensor"],
+["Matheus Pereira", "Meio-campista"],
+["Erick Pulgar", "Meio-campista"],
+["Zé Lucas", "Meio-campista"],
+["Kaio César", "Atacante"],
+["Marcos Leonardo", "Atacante"],
+["Erick Pulga", "Atacante"],
+
+// Reservas  
+["Thiago Volpi", "Goleiro"],  
+["Alexander Barboza", "Defensor"],  
+["Nino", "Defensor"],  
+["Jorginho", "Meio-campista"],  
+["Lucas Barbosa", "Atacante"],  
+["Carlos Vinícius", "Atacante"],  
+["Ramon Sosa", "Atacante"],  
+["Carro", "Meio-campista"],  
+["Piquerez", "Defensor"],  
+["Guilherme Varela", "Defensor"]
+
+]
+},
+{
+name: "Real Fênix",
+short: "RFN",
+players: [
+// Atacantes
+["Felipe Clemente", "Atacante"],
+["Joaquim Freitas", "Atacante"],
+
+// Meio-campistas  
+["Evangelista", "Meio-campista"],  
+["Raphael Veiga", "Meio-campista"],  
+["Allan", "Meio-campista"],  
+["Carlos Eduardo", "Meio-campista"],  
+
+// Defensores  
+["Airton", "Defensor"],  
+["Caio Hila", "Defensor"],  
+["Anderson Sobral", "Defensor"],  
+["Sidney Pará", "Defensor"],  
+
+// Goleiro  
+["Matheus Inácio", "Goleiro"]
+
+]
+},
+
+{
+name: "Atlético Goytacá",
+short: "AGY",
+players: [
+// Atacantes
+["Biel", "Atacante"],
+["Deyverson", "Atacante"],
+["Marinho", "Atacante"],
+["Everaldo", "Atacante"],
+["Tiquinho Soares", "Atacante"],
+["Vitor Jacaré", "Atacante"],
+
+// Meio-campistas  
+["Matheus Rossetto", "Meio-campista"],  
+["Bitello", "Meio-campista"],  
+["Patrick", "Meio-campista"],  
+["Giuliano", "Meio-campista"],  
+["Matheus Frizzo", "Meio-campista"],  
+
+// Defensores  
+["Jemerson", "Defensor"],  
+["David Braz", "Defensor"],  
+["Bruno Méndez", "Defensor"],  
+["Lucas Belezi", "Defensor"],  
+["Reinaldo", "Defensor"],  
+["Fagner", "Defensor"],  
+["Marlon", "Defensor"],  
+["João Pedro", "Defensor"],  
+
+// Goleiros  
+["Pedro Morisco", "Goleiro"],  
+["Tadeu", "Goleiro"]
+
+]
+},
+
+{
+name: "Tubarões Esporte Clube",
+short: "TUB",
+players: [
+// Atacantes
+["Pulisic", "Atacante"],
+["Jovic", "Atacante"],
+["Gabriel Pec", "Atacante"],
+
+// Meio-campistas  
+["Joelinton", "Meio-campista"],  
+["Andreas", "Meio-campista"],  
+["Bidon", "Meio-campista"],  
+["Martinelli", "Meio-campista"],  
+["Carrillo", "Meio-campista"],  
+["Ugarte", "Meio-campista"],  
+["Palacios", "Meio-campista"],  
+
+// Defensores  
+["PH", "Defensor"],  
+["Arthur", "Defensor"],  
+["Luciano Juba", "Defensor"],  
+["Ayrton Lucas", "Defensor"],  
+["Timber", "Defensor"],  
+["Balbuena", "Defensor"],  
+["Kanu", "Defensor"],  
+["Adarabioyo", "Defensor"],  
+
+// Goleiros  
+["Otávio", "Goleiro"],  
+["Muralha", "Goleiro"],  
+["Warleson", "Goleiro"]
+
+]
+},
+
+{
+name: "Esportivo Vitória",
+short: "ESV",
+players: [
+// Goleiro
+["Jordi", "Goleiro"],
+
+// Defensores  
+["Mádson", "Defensor"],  
+["Rafael Donato", "Defensor"],  
+["Marcelo Benevenuto", "Defensor"],  
+["Felipinho", "Defensor"],  
+
+// Meio-campistas  
+["Zé Gabriel", "Meio-campista"],  
+["Filipe Machado", "Meio-campista"],  
+["Danielzinho", "Meio-campista"],  
+["Robson", "Meio-campista"],  
+["Paulinho Moccelin", "Meio-campista"],  
+
+// Atacante  
+["Anselmo Ramon", "Atacante"]
+
+]
+},
+
+{
+name: "Porto Clube Desportivo",
+short: "PCD",
+players: [
+// Goleiros
+["Carlos Miguel", "Goleiro"],
+["Santos", "Goleiro"],
+
+// Defensores  
+["Viña", "Defensor"],  
+["Bernabei", "Defensor"],  
+["Robert Renan", "Defensor"],  
+["Vitão", "Defensor"],  
+["Leo Ortiz", "Defensor"],  
+["Leo Pereira", "Defensor"],  
+["Varela", "Defensor"],  
+["Giay", "Defensor"],  
+
+// Meio-campistas  
+["Saul", "Meio-campista"],  
+["Marlon Freitas", "Meio-campista"],  
+["Nico de la Cruz", "Meio-campista"],  
+["Carrascal", "Meio-campista"],  
+["Arrascaeta", "Meio-campista"],  
+["Paquetá", "Meio-campista"],  
+
+// Atacantes  
+["Samuel Lino", "Atacante"],  
+["Bruno Henrique Pinto", "Atacante"],  
+["Braithwaite", "Atacante"],  
+["Sosa", "Atacante"],  
+["Jhon Arias", "Atacante"],  
+["Gonzalo Plata", "Atacante"],  
+["Pedro", "Atacante"],  
+["Kaio Jorge", "Atacante"]
+
+]
+},
+
+{
+name: "Grêmio Monte Sereno",
+players: [
+["Rochet", "Goleiro"],
+["Walter", "Goleiro"],
+
+["Marcos Rocha", "Lateral-direito"],  
+["Fagner", "Lateral-direito"],  
+["Yago Pikachu", "Lateral-direito"],  
+["Reinaldo", "Lateral-esquerdo"],  
+["Caio Paulista", "Lateral-esquerdo"],  
+
+["Thiago Silva", "Zagueiro"],  
+["Gabriel Mercado", "Zagueiro"],  
+["André Ramalho", "Zagueiro"],  
+["Rafael Thyere", "Zagueiro"],  
+
+["Thiago Maia", "Volante"],  
+["Luiz Gustavo", "Volante"],  
+["Neto Moura", "Volante"],  
+["Dodi", "Volante"],  
+["Igor Gomes", "Meio-campista"],  
+["Ganso", "Meio-campista"],  
+["Shaylon", "Meio-campista"],  
+
+["Ademir", "Atacante"],  
+["Cristian Pavón", "Atacante"],  
+["Everton Cebolinha", "Atacante"],  
+["Francis Amuzu", "Atacante"],  
+["Gabigol", "Atacante"],  
+["Willian José", "Atacante"]
+
+]
+},
+
+{
+name: "Atlético Riverdense",
+short: "RVD",
+players: [
+// Goleiros
+["Gabriel Brasão", "Goleiro"],
+["Walter", "Goleiro"],
+["Felipe Longo", "Goleiro"],
+
+// Zagueiros  
+["João Pedro Tchoca", "Defensor"],  
+["Wallace", "Defensor"],  
+["Jonathan Jesus", "Defensor"],  
+["Barboza", "Defensor"],  
+
+// Laterais  
+["Matheus Bidu", "Defensor"],  
+["Matheuzinho", "Defensor"],  
+["Alex Telles", "Defensor"],  
+
+// Meio-campistas  
+["Gerson", "Meio-campista"],  
+["Alan Patrick", "Meio-campista"],  
+["Raniele", "Meio-campista"],  
+["André Carrillo", "Meio-campista"],  
+["Thiago Mendes", "Meio-campista"],  
+["Josué", "Meio-campista"],  
+["Vilassanti", "Meio-campista"],  
+
+// Atacantes  
+["Vitinho", "Atacante"],  
+["Gabriel Barbosa", "Atacante"],  
+["Roger Guedes", "Atacante"],  
+["Kevin Viveros", "Atacante"],  
+["Andrés Gómez", "Atacante"],  
+["Nuno Moreira", "Atacante"]
+
+]
+},
+{
+name: "Esportivo Gaúcho",
+short: "EGA",
+players: [
+// Goleiros
+["Fabrício", "Goleiro"],
+["Kauan Jesus", "Goleiro"],
+
+// Zagueiros  
+["Moledo", "Defensor"],  
+["Caetano", "Defensor"],  
+["Iago Machado", "Defensor"],  
+["João Basso", "Defensor"],  
+["Daniel (eu)", "Defensor"],  
+
+// Laterais  
+["Yago Pikachu", "Defensor"],  
+["William (cruzeiro)", "Defensor"],  
+["Hugo (botinha)", "Defensor"],  
+
+// Volantes  
+["Tulinho (banheiristas)", "Meio-campista"],  
+["Benjamin Arhin", "Meio-campista"],  
+
+// Meias  
+["Alan Patrick", "Meio-campista"],  
+["Montoro", "Meio-campista"],  
+["Leo Macaé", "Meio-campista"],  
+["Carlos de Pena", "Meio-campista"],  
+
+// Pontas  
+["Robinho Jr", "Atacante"],  
+["Juninho Manella", "Atacante"],  
+["Lucaneta", "Atacante"],  
+["Tetê", "Atacante"],  
+
+// Atacantes  
+["Richarlison", "Atacante"],  
+["Kelvin Oliveira", "Atacante"]
+
+]
+},
+{
+name: "Coritiba",
+short: "CFC",
+players: [
+// Goleiros
+["Pedro Morisco", "Goleiro"],
+["Pedro Rangel", "Goleiro"],
+["Keiller", "Goleiro"],
+
+// Zagueiros  
+["Maicon", "Defensor"],  
+["Moledo", "Defensor"],  
+["Jacy", "Defensor"],  
+["Tiago Cóser", "Defensor"],  
+["Guilherme de Jesus", "Defensor"],  
+["Gabriel Ibson", "Defensor"],  
+
+// Laterais  
+["Bruno Melo", "Defensor"],  
+["Fabricio Bustos", "Defensor"],  
+["Felipe Jonatan", "Defensor"],  
+["Lucas Taverna", "Defensor"],  
+["Martinelli Vitor", "Defensor"],  
+["Rodrigo Silva Nascimento", "Defensor"],  
+
+// Meio-campistas  
+["A. Ararat", "Meio-campista"],  
+["Gustavo Silva", "Meio-campista"],  
+["Khensane", "Meio-campista"],  
+["Nicolás Fonseca", "Meio-campista"],  
+["Richard", "Meio-campista"],  
+["Sebastián Gómez", "Meio-campista"],  
+["Thiago dos Santos", "Meio-campista"],  
+["Vitor Tissi", "Meio-campista"],  
+["Vinicius Romualdo", "Meio-campista"],  
+
+// Atacantes  
+["Brian Ocampo", "Atacante"],  
+["Breno Lopes", "Atacante"],  
+["Fabio Augusto", "Atacante"],  
+["Joaquín Lavega", "Atacante"],  
+["Josué", "Atacante"],  
+["Marcos França", "Atacante"],  
+["Lucas Crepaldi", "Atacante"],  
+["Lucas Ronier", "Atacante"],  
+["Pedro Rocha", "Atacante"],  
+["Renato Marques", "Atacante"],  
+["Rodrigo Rodrigues", "Atacante"]
+
+]
+},
+
+{
+name: "São Paulo",
+short: "SPFC",
+players: [
+// Goleiros
+["Rafael", "Goleiro"],
+["Carlos Coronel", "Goleiro"],
+["Young", "Goleiro"],
+["Felipe Preis", "Goleiro"],
+
+// Zagueiros  
+["Rafael Toloi", "Defensor"],  
+["Arboleda", "Defensor"],  
+["Sabino", "Defensor"],  
+["Domingos Duarte", "Defensor"],  
+["Isac", "Defensor"],  
+["Luis Osorio", "Defensor"],  
+["Nicolas", "Defensor"],  
+
+// Laterais  
+["Iago", "Defensor"],  
+["Enzo Díaz", "Defensor"],  
+["Wendell", "Defensor"],  
+["Lucas Ramon", "Defensor"],  
+["Aurélio Buta", "Defensor"],  
+["Cédric", "Defensor"],  
+["Pedro Lima", "Defensor"],  
+["João Pedro Pantiga", "Defensor"],  
+
+// Meio-campistas  
+["Marcos Antônio", "Meio-campista"],  
+["Damián Bobadilla", "Meio-campista"],  
+["Newton", "Meio-campista"],  
+["Pablo Maia", "Meio-campista"],  
+["Danielzinho", "Meio-campista"],  
+["Cauly", "Meio-campista"],  
+["Djhordney", "Meio-campista"],  
+["Pedro Ferreira", "Meio-campista"],  
+
+// Atacantes  
+["Lucas Moura", "Atacante"],  
+["Calleri", "Atacante"],  
+["Luciano", "Atacante"],  
+["Ferreira", "Atacante"],  
+["André Silva", "Atacante"],  
+["Victor Sá", "Atacante"],  
+["Artur", "Atacante"],  
+["Gustavo Santana", "Atacante"],  
+["Lucca", "Atacante"],  
+["Ryan Francisco", "Atacante"],  
+["Tetê", "Atacante"]
+
+]
+},
+{
+name: "Corinthians",
+short: "COR",
+players: [
+// Goleiros
+["Hugo Souza", "Goleiro"],
+["Kauê", "Goleiro"],
+["Felipe Longo", "Goleiro"],
+
+// Zagueiros  
+["Gabriel Paulista", "Defensor"],  
+["Gustavo Henrique", "Defensor"],  
+["André Ramalho", "Defensor"],  
+["João Pedro", "Defensor"],  
+["Iago Machado", "Defensor"],  
+
+// Laterais  
+["Matheus Bidu", "Defensor"],  
+["Matheuzinho", "Defensor"],  
+["Fabrizio Angileri", "Defensor"],  
+["Hugo", "Defensor"],  
+["Pedro Milans", "Defensor"],  
+["João Vitor", "Defensor"],  
+
+// Meio-campistas  
+["Rodrigo Garro", "Meio-campista"],  
+["Breno Bidon", "Meio-campista"],  
+["Raniele", "Meio-campista"],  
+["André Carrillo", "Meio-campista"],  
+["Allan", "Meio-campista"],  
+["Charles", "Meio-campista"],  
+["Alex Santana", "Meio-campista"],  
+["Matheus Pereira", "Meio-campista"],  
+["Luiz Gustavo", "Meio-campista"],  
+["André Luiz", "Meio-campista"],  
+["Gustavo Milani", "Meio-campista"],  
+["Matheus Corrêa", "Meio-campista"],  
+["Zakaria Labyad", "Meio-campista"],  
+
+// Atacantes  
+["Yuri Alberto", "Atacante"],  
+["Memphis Depay", "Atacante"],  
+["Vitinho", "Atacante"],  
+["Pedro Raul", "Atacante"],  
+["Kaio César", "Atacante"],  
+["Jesse Lingard", "Atacante"],  
+["Kayke", "Atacante"],  
+["Dieguinho", "Atacante"],  
+["Guilherme", "Atacante"],  
+["Nícollas Melo", "Atacante"],  
+["Yago", "Atacante"],  
+["Luizinho", "Atacante"]
+
+]
+},
+
+{
+name: "Athletico Paranaense",
+short: "CAP",
+players: [
+// Goleiros
+["Mycael", "Goleiro"],
+["Matheus Soares", "Goleiro"],
+["Maksym Voronov", "Goleiro"],
+["Santos", "Goleiro"],
+
+// Zagueiros  
+["Arthur Dias", "Defensor"],  
+["Bruno Baldini", "Defensor"],  
+["Carlos Terán", "Defensor"],  
+["Juan Aguirre", "Defensor"],  
+["João Dantas", "Defensor"],  
+
+// Laterais  
+["Lucas Esquivel", "Defensor"],  
+["Léo Derik", "Defensor"],  
+["Claudinho", "Defensor"],  
+["Gilberto Moraes", "Defensor"],  
+["Gilberto Júnior", "Defensor"],  
+["Felipinho", "Defensor"],  
+
+// Meio-campistas  
+["Bruno Zapelli", "Meio-campista"],  
+["João Cruz", "Meio-campista"],  
+["Luiz Gustavo", "Meio-campista"],  
+["Jadson", "Meio-campista"],  
+["Alejandro García", "Meio-campista"],  
+["Juan Portilla", "Meio-campista"],  
+["Dudu", "Meio-campista"],  
+["Diogo Riquelme", "Meio-campista"],  
+["Kauan Stabelini", "Meio-campista"],  
+
+// Atacantes  
+["Stiven Mendoza", "Atacante"],  
+["Kevin Viveros", "Atacante"],  
+["Kerwin Vargas", "Atacante"],  
+["Jorge Rivaldo", "Atacante"],  
+["Leozinho", "Atacante"],  
+["Felipe Chiqueti", "Atacante"],  
+["Renan Peixoto", "Atacante"],  
+["Renan Viana", "Atacante"],  
+["Leonardo Cerci", "Atacante"]
+
+]
+},
+
+{
+name: "Grêmio",
+short: "GRE",
+players: [
+// Goleiros
+["Weverton", "Goleiro"],
+["Gabriel Grando", "Goleiro"],
+["Thiago Beltrame", "Goleiro"],
+["Gabriel Menegon", "Goleiro"],
+["Tiago Volpi", "Goleiro"],
+
+// Zagueiros  
+["Wagner Leonardo", "Defensor"],  
+["Wallace", "Defensor"],  
+["Fabián Balbuena", "Defensor"],  
+["Gustavo Martins", "Defensor"],  
+["Kannemann", "Defensor"],  
+["Luis Eduardo", "Defensor"],  
+["Viery", "Defensor"],  
+
+// Laterais  
+["Marlon", "Defensor"],  
+["Pedro Gabriel", "Defensor"],  
+["Caio Paulista", "Defensor"],  
+["João Pedro", "Defensor"],  
+["Marcos Rocha", "Defensor"],  
+["Vitor Ramon", "Defensor"],  
+
+// Meio-campistas  
+["Villasanti", "Meio-campista"],  
+["Willian", "Meio-campista"],  
+["Dodi", "Meio-campista"],  
+["Erick Noriega", "Meio-campista"],  
+["Juan Nardoni", "Meio-campista"],  
+["Leonel Pérez", "Meio-campista"],  
+["Monsalve", "Meio-campista"],  
+["Riquelme", "Meio-campista"],  
+["Roger", "Meio-campista"],  
+["Tiago", "Meio-campista"],  
+["Arthur", "Meio-campista"],  
+["Danilo Barbosa", "Meio-campista"],  
+["Edenilson", "Meio-campista"],  
+["Cristaldo", "Meio-campista"],  
+
+// Atacantes  
+["Pavon", "Atacante"],  
+["Tetê", "Atacante"],  
+["Amuzu", "Atacante"],  
+["Braithwaite", "Atacante"],  
+["Carlos Vinícius", "Atacante"],  
+["Enamorado", "Atacante"],  
+["Gabriel Mec", "Atacante"],  
+["André Henrique", "Atacante"],  
+["Jovane Cabral", "Atacante"],  
+["Franco Cristaldo", "Atacante"],  
+["Alexander Aravena", "Atacante"],  
+["Matheus Nascimento", "Atacante"],  
+["Jefinho", "Atacante"]
+
+]
+},
+
+];
+
+// Cadastra os clubes e impede jogadores repetidos.
+function installInitialTeams() {
+initialTeams.forEach(team => {
+
+let existingClub = db.clubs.find(  
+  c => normName(c.name) === normName(team.name)  
+);  
+
+let clubId;  
+
+if (existingClub) {  
+  clubId = existingClub.id;  
+} else {  
+  clubId = uid();  
+
+  db.clubs.push({  
+    id: clubId,  
+    name: team.name,  
+    short: team.short,  
+    logo: ""  
+  });  
+}  
+
+team.players.forEach(([name, pos]) => {  
+
+  // Um jogador só pode pertencer a um clube.  
+  const alreadyExists = db.players.some(  
+    p => normName(p.name) === normName(name)  
+  );  
+
+  if (alreadyExists) return;  
+
+  const goalkeeper = pos === "Goleiro";  
+
+  db.players.push({  
+    id: uid(),  
+    clubId: clubId,  
+    name: name,  
+    pos: pos,  
+    country: "",  
+    realClub: "",  
+    atk: goalkeeper ? 25 : 75,  
+    def: goalkeeper ? 90 : 65,  
+    tec: 75,  
+    fit: 75,  
+    speed: 75,  
+    overall: 72  
+  });  
+});
+
+});
+
+localStorage.setItem(
+"brasileirao_db",
+JSON.stringify(db)
+);
+}
+
+if(!localStorage.getItem('brasileirao_initial_installed')){
+installInitialTeams();
+localStorage.setItem('brasileirao_initial_installed','true');
+}
+
+// ==========================================
+// FIM DO CADASTRO INICIAL
+// ==========================================
+
+render();
+// Carrega o estado compartilhado e retoma partidas ao vivo após atualizar a página.
+pullCloudState().then(()=>{if(admin&&db.matches.some(m=>m.status==='live'))runTimer()});
+setInterval(()=>{if(cloudReady&&!admin)pullCloudState()},3000);
+</script>
+
+</body></html>
